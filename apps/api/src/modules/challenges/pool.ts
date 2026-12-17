@@ -1,0 +1,23 @@
+/** Default challenge pool seeded on first boot. Admins can add more from the admin panel. */
+export const DEFAULT_POOL = [
+  { title: '100 Push-Ups', description: 'Hit 100 push-ups today in as many sets as you need. Knee push-ups count.', type: 'reps', target: 100, unit: 'reps', emoji: '💪', xpReward: 120 },
+  { title: '10K Steps', description: 'Walk, run or pace your way to 10,000 steps.', type: 'steps', target: 10000, unit: 'steps', emoji: '👟', xpReward: 100 },
+  { title: 'Hydration Hero', description: 'Drink 3 litres of water across the day.', type: 'water', target: 3, unit: 'L', emoji: '💧', xpReward: 80 },
+  { title: 'Plank Marathon', description: 'Accumulate 5 minutes of plank holds.', type: 'duration', target: 5, unit: 'min', emoji: '🧱', xpReward: 110 },
+  { title: '150 Squats', description: 'Bodyweight squats, full depth, any number of sets.', type: 'reps', target: 150, unit: 'reps', emoji: '🦵', xpReward: 120 },
+  { title: '5K Day', description: 'Run, walk or ride 5 km.', type: 'distance', target: 5, unit: 'km', emoji: '🏃', xpReward: 130 },
+  { title: '50 Burpees', description: 'The classic. 50 burpees, chest to floor.', type: 'reps', target: 50, unit: 'reps', emoji: '🔥', xpReward: 140 },
+  { title: 'Mobility Flow', description: 'Spend 20 minutes on stretching or mobility.', type: 'duration', target: 20, unit: 'min', emoji: '🧘', xpReward: 90 },
+  { title: '200 Jumping Jacks', description: 'Get the heart going with 200 jumping jacks.', type: 'reps', target: 200, unit: 'reps', emoji: '⭐', xpReward: 90 },
+  { title: '12K Steps', description: 'A little further today: 12,000 steps.', type: 'steps', target: 12000, unit: 'steps', emoji: '🚶', xpReward: 120 },
+  { title: '100 Lunges', description: '50 each leg, walking or in place.', type: 'reps', target: 100, unit: 'reps', emoji: '🏋️', xpReward: 120 },
+  { title: 'Wall Sit Burn', description: 'Accumulate 4 minutes of wall sits.', type: 'duration', target: 4, unit: 'min', emoji: '🧱', xpReward: 100 },
+  { title: '30 Minutes Cardio', description: 'Any cardio counts: bike, row, swim, dance.', type: 'duration', target: 30, unit: 'min', emoji: '❤️', xpReward: 110 },
+  { title: '75 Sit-Ups', description: 'Controlled reps, no yanking the neck.', type: 'reps', target: 75, unit: 'reps', emoji: '🎯', xpReward: 100 },
+  { title: '8K Steps + Stretch', description: 'Hit 8,000 steps, a recovery-day classic.', type: 'steps', target: 8000, unit: 'steps', emoji: '🌿', xpReward: 80 },
+  { title: '3K Row or Ride', description: 'Cover 3 km on a rower or 10 km on a bike (log as 3).', type: 'distance', target: 3, unit: 'km', emoji: '🚣', xpReward: 110 },
+  { title: '60 Mountain Climbers x5', description: '300 mountain climbers total.', type: 'reps', target: 300, unit: 'reps', emoji: '⛰️', xpReward: 110 },
+  { title: '2.5L + No Soda', description: 'Drink 2.5 litres of water and skip sugary drinks.', type: 'water', target: 2.5, unit: 'L', emoji: '🥤', xpReward: 70 },
+  { title: 'Dead Hang Club', description: 'Accumulate 3 minutes hanging from a bar.', type: 'duration', target: 3, unit: 'min', emoji: '🐒', xpReward: 110 },
+  { title: '100 Glute Bridges', description: 'Squeeze at the top of every rep.', type: 'reps', target: 100, unit: 'reps', emoji: '🍑', xpReward: 100 },
+] as const;

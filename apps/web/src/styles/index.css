@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ Design tokens (RGB triplets; consumed by tailwind.config.ts) ============ */
+@layer base {
+  :root,
+  .dark {
+    --bg: 7 8 10;
+    --surface-1: 14 16 20;
+    --surface-2: 21 24 32;
+    --surface-3: 31 35 46;
+    --text: 242 244 247;
+    --muted: 152 162 179;
+    --line: 255 255 255;
+    --line-alpha: 0.08;
+    --volt: 200 255 61;
+    --volt-ink: 200 255 61;
+    --volt-fg: 7 8 10;
+    --cyan: 34 211 238;
+    --violet: 139 92 246;
+    --success: 52 211 153;
+    --warning: 251 191 36;
+    --danger: 248 113 113;
+    color-scheme: dark;
+  }
+  .light {
+    --bg: 246 247 244;
+    --surface-1: 255 255 255;
+    --surface-2: 238 240 235;
+    --surface-3: 226 229 222;
+    --text: 11 13 16;
+    --muted: 75 85 99;
+    --line: 10 12 16;
+    --line-alpha: 0.1;
+    --volt: 200 255 61;
+    --volt-ink: 63 98 18;
+    --volt-fg: 7 8 10;
+    --cyan: 8 145 178;
+    --violet: 109 40 217;
+    --success: 5 150 105;
+    --warning: 180 83 9;
+    --danger: 220 38 38;
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-bg font-sans text-ink;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    background: rgb(var(--volt) / 0.35);
+    color: rgb(var(--text));
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--volt-ink));
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  * {
+    border-color: rgb(var(--line) / var(--line-alpha));
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--text) / 0.12);
+    border-radius: 999px;
+    border: 3px solid rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* ============ Reusable surfaces ============ */
+@layer components {
+  .hairline {
+    border: 1px solid rgb(var(--line) / var(--line-alpha));
+  }
+  .card {
+    @apply rounded-xl bg-surface-1 shadow-card;
+    border: 1px solid rgb(var(--line) / var(--line-alpha));
+  }
+  .glass {
+    background: rgb(var(--surface-1) / 0.62);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgb(var(--line) / var(--line-alpha));
+  }
+  .text-gradient {
+    @apply bg-grad-volt bg-clip-text text-transparent;
+  }
+  .text-gradient-brand {
+    @apply bg-grad-brand bg-clip-text text-transparent;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(rgb(var(--line) / calc(var(--line-alpha) * 0.6)) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--line) / calc(var(--line-alpha) * 0.6)) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .eyebrow {
+    @apply font-mono text-2xs font-bold uppercase tracking-[0.18em] text-muted;
+  }
+  .num {
+    @apply font-mono tabular-nums;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .safe-bottom {
+    padding-bottom: max(env(safe-area-inset-bottom), 0px);
+  }
+}
+
+/* ============ Motion accessibility ============ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  main > div:first-child { animation: page-enter 180ms ease-out; }
+  @keyframes page-enter { from { opacity: .5; } to { opacity: 1; } }
+}
+@media (max-width: 639px) {
+  main input, main select, main textarea { font-size: 16px; }
+}

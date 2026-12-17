@@ -1,0 +1,32 @@
+{
+  "name": "fitforge",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FitForge - AI-personalized training, daily community challenges and a social network for lifters.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm run dev -w @fitforge/api\" \"npm run dev -w @fitforge/web\"",
+    "build": "npm run build -w @fitforge/api && npm run build -w @fitforge/web",
+    "test": "npm run test -w @fitforge/api && npm run test -w @fitforge/web",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck -w @fitforge/api && npm run typecheck -w @fitforge/web",
+    "format": "prettier --write .",
+    "seed": "npm run seed -w @fitforge/api"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.12.0",
+    "concurrently": "^9.0.1",
+    "eslint": "^9.12.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "globals": "^15.11.0",
+    "prettier": "^3.3.3",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.8.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,36 @@
+# Local full-stack run: docker compose up --build  → web http://localhost:8080, API http://localhost:4000
+services:
+  mongo:
+    image: mongo:7.0.14
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'db.adminCommand("ping")']
+      interval: 10s
+      retries: 5
+
+  api:
+    build: { context: ., dockerfile: Dockerfile, target: api }
+    restart: unless-stopped
+    env_file: apps/api/.env
+    environment:
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongo:27017/fitforge
+      WEB_ORIGIN: http://localhost:8080
+      API_PUBLIC_URL: http://localhost:4000
+      DATA_DIR: /data
+    volumes:
+      - uploads:/data/uploads
+    ports: ['4000:4000']
+    depends_on:
+      mongo: { condition: service_healthy }
+
+  web:
+    build: { context: ., dockerfile: Dockerfile, target: web, args: { VITE_API_URL: 'http://localhost:4000/api/v1', VITE_SOCKET_URL: 'http://localhost:4000' } }
+    ports: ['8080:80']
+    depends_on: [api]
+
+volumes:
+  mongo-data:
+  uploads:
